@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0C0E">
+<title>셀러브리핑</title>
+<meta name="description" content="경쟁 5곳의 가격·배송·출고 마감과 별점 1~3점 리뷰를 매일 아침 8시에 정리해, 오늘 상세페이지에서 고칠 문구까지 한 장으로 보냅니다. 첫 2주 무료 · 결제 정보 불필요.">
+<style>
+/* ============================================================
+   SELLER BRIEFING — 3D interactive landing
+   palette: obsidian / champagne ivory / brushed bronze
+   ============================================================ */
+
+/* ---------- 0. reset & tokens ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --ink: #0B0C0E;
+  --ink-2: #101216;
+  --ink-3: #16181C;
+  --ivory: #F4F0E8;
+  --paper: #F2EDE3;
+  --paper-ink: #17150F;
+  --bronze: #B88D56;
+  --bronze-lt: #D8B383;
+  --bronze-dp: #8A5A24;
+  --muted: #9A948A;
+  --muted-2: #74706A;
+  --line: rgba(244, 240, 232, .10);
+  --line-2: rgba(244, 240, 232, .18);
+  --ink-line: rgba(23, 21, 15, .14);
+  --pad: clamp(20px, 5.2vw, 56px);
+  --maxw: 1160px;
+  --ease: cubic-bezier(.22, .68, .16, 1);
+  --sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --serif: "Bodoni Moda", Didot, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(120% 70% at 72% -8%, rgba(184, 141, 86, .16), rgba(184, 141, 86, 0) 58%),
+    radial-gradient(80% 50% at 6% 4%, rgba(120, 128, 150, .07), rgba(120, 128, 150, 0) 60%);
+  background-repeat: no-repeat;
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* film grain over everything */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  background-image: url("noise.png");
+  background-size: 160px 160px;
+  opacity: .5;
+}
+
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: rgba(184, 141, 86, .35); color: #fff; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* ---------- 1. type helpers ---------- */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+  flex: 0 0 auto;
+}
+
+.sec { padding-block: clamp(66px, 11vw, 124px); }
+
+.sec-head { display: grid; gap: 16px; margin-bottom: clamp(30px, 5vw, 52px); }
+.sec-head .eyebrow { margin-bottom: 2px; }
+.sec-title {
+  margin: 0;
+  font-size: clamp(1.58rem, 5.4vw, 2.7rem);
+  font-weight: 300;
+  line-height: 1.26;
+  letter-spacing: -.038em;
+  color: var(--ivory);
+}
+.sec-lead {
+  margin: 0;
+  font-size: clamp(13.5px, 3.4vw, 15.5px);
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 40em;
+}
+@media (min-width: 920px) {
+  .sec-head {
+    grid-template-columns: 1.05fr .95fr;
+    column-gap: 48px;
+    align-items: end;
+  }
+  .sec-head .eyebrow { grid-column: 1 / -1; }
+  .sec-head .sec-title { grid-column: 1; }
+  .sec-head .sec-lead { grid-column: 2; padding-bottom: 6px; }
+}
+
+/* ---------- 2. buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .45s var(--ease), background-color .45s var(--ease),
+              border-color .45s var(--ease), box-shadow .45s var(--ease), color .45s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn--bronze {
+  color: #14100A;
+  font-weight: 500;
+  background: linear-gradient(180deg, #CC9E65 0%, #B88D56 46%, #A5763F 100%);
+  border-color: rgba(255, 255, 255, .16);
+  box-shadow: 0 14px 32px -16px rgba(184, 141, 86, .95), inset 0 1px 0 rgba(255, 255, 255, .38);
+}
+.btn--bronze:hover { transform: translateY(-2px); box-shadow: 0 22px 44px -18px rgba(184, 141, 86, 1), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.btn--ghost {
+  color: var(--ivory);
+  border-color: var(--line-2);
+  background: rgba(244, 240, 232, .035);
+}
+.btn--ghost:hover { transform: translateY(-2px); background: rgba(244, 240, 232, .09); border-color: rgba(244, 240, 232, .3); }
+.btn--sm { padding: 11px 17px; font-size: 12.5px; }
+.btn--block { display: flex; width: 100%; }
+
+/* ---------- 3. header ---------- */
+.hdr { position: sticky; top: 0; z-index: 80; }
+.hdr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 12, 14, 0);
+  border-bottom: 1px solid transparent;
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  transition: background-color .5s var(--ease), border-color .5s var(--ease), -webkit-backdrop-filter .5s var(--ease), backdrop-filter .5s var(--ease);
+}
+.hdr.is-stuck::before {
+  background: rgba(9, 10, 12, .74);
+  border-bottom-color: var(--line);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
+}
+.hdr-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: 62px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ivory);
+}
+.logo-mark {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .01em;
+}
+.logo-mark .dot { color: var(--bronze); }
+.logo-word {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .34em;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+.logo-rule { width: 1px; height: 16px; background: var(--line-2); }
+.nav { display: none; }
+.nav a {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .35s var(--ease);
+}
+.nav a:hover { color: var(--ivory); }
+.hdr-right { display: flex; align-items: center; gap: 22px; }
+@media (min-width: 860px) {
+  .nav { display: flex; align-items: center; gap: 26px; }
+}
+@media (max-width: 400px) {
+  .logo-word { display: none; }
+  .logo-rule { display: none; }
+}
+
+/* ---------- 4. hero ---------- */
+.hero {
+  position: relative;
+  padding-block: clamp(26px, 5vw, 48px) clamp(40px, 7vw, 72px);
+}
+.hero-in { display: grid; gap: clamp(26px, 5vw, 40px); align-items: center; }
+@media (min-width: 900px) {
+  .hero-in { grid-template-columns: 1.02fr .98fr; column-gap: 24px; }
+  .hero-copy { padding-bottom: 20px; }
+}
+
+.hero-title {
+  margin: 18px 0 0;
+  font-size: clamp(2.1rem, 7.8vw, 4rem);
+  font-weight: 300;
+  line-height: 1.16;
+  letter-spacing: -.045em;
+  color: var(--ivory);
+}
+.hero-title span { display: block; }
+.hero-title .l1 { color: rgba(244, 240, 232, .46); }
+.hero-sub {
+  margin: 20px 0 0;
+  max-width: 32em;
+  font-size: clamp(13.6px, 3.5vw, 16px);
+  line-height: 1.9;
+  color: #B0AAA0;
+}
+.hero-sub .hl { color: #E6DDCB; border-bottom: 1px solid rgba(184, 141, 86, .55); padding-bottom: 1px; }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 0;
+  margin: 22px 0 0;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.hero-meta span { display: inline-flex; align-items: center; }
+.hero-meta span + span::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  margin: 0 10px;
+  border-radius: 50%;
+  background: var(--bronze);
+  opacity: .8;
+}
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(24px, 5vw, 34px); }
+.hero-note {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  letter-spacing: .01em;
+  color: var(--muted-2);
+}
+
+/* ---------- 4-1. 3D stage ---------- */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-block: 26px 34px;
+  perspective: 1200px;
+  perspective-origin: 50% 42%;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  --pw: clamp(224px, 56vw, 292px);
+  --mx: 0;
+  --my: 0;
+}
+.stage-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 148%;
+  aspect-ratio: 1 / 1;
+  margin-left: -74%;
+  margin-top: -74%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 152, 96, .22) 0%, rgba(184, 141, 86, .07) 40%, rgba(184, 141, 86, 0) 68%);
+  transform: translateZ(-200px);
+  pointer-events: none;
+}
+.stage-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132%;
+  aspect-ratio: 1 / 1;
+  margin-left: -66%;
+  margin-top: -66%;
+  border: 1px solid rgba(184, 141, 86, .22);
+  border-radius: 50%;
+  transform: translateZ(-150px) rotateX(74deg);
+  pointer-events: none;
+}
+.stage-ring--2 {
+  width: 100%;
+  margin-left: -50%;
+  margin-top: -50%;
+  border-style: dashed;
+  border-color: rgba(244, 240, 232, .12);
+  transform: translateZ(-96px) rotateX(74deg);
+}
+.stage-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: calc(var(--pw) * 1.15);
+  height: 46px;
+  margin-left: calc(var(--pw) * -.575);
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, .82) 0%, rgba(0, 0, 0, 0) 72%);
+  filter: blur(9px);
+  transform: translateZ(-40px);
+  pointer-events: none;
+}
+.phone-wrap {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: floaty 9s ease-in-out infinite;
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(6px); }
+}
+
+.phone {
+  position: relative;
+  width: var(--pw);
+  aspect-ratio: 390 / 844;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--my) * -7deg)) rotateY(calc(var(--mx) * 11deg));
+  will-change: transform;
+  isolation: isolate;
+}
+.stage.is-drag .phone { cursor: grabbing; }
+
+.phone-body {
+  position: absolute;
+  inset: 0;
+  padding: calc(var(--pw) * .0225);
+  border-radius: calc(var(--pw) * .132);
+  background:
+    linear-gradient(152deg,
+      #8C857A 0%, #4A4844 5%, #23252A 14%, #0E1013 30%,
+      #1D1F24 47%, #45413B 60%, #1A1B1E 76%, #0A0B0D 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .30),
+    inset 0 -1px 0 rgba(0, 0, 0, .85),
+    0 0 0 1px rgba(255, 255, 255, .07),
+    0 52px 74px -30px rgba(0, 0, 0, .98),
+    0 14px 28px -14px rgba(0, 0, 0, .85);
+}
+.phone-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, 0) 74%, rgba(255, 255, 255, .10) 100%);
+  pointer-events: none;
+}
+
+/* screen = container for cq units */
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--pw) * .111);
+  overflow: hidden;
+  background: linear-gradient(178deg, #F8F4EB 0%, #F2ECE1 62%, #EDE6DA 100%);
+  color: #17150F;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+}
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 26%);
+  pointer-events: none;
+}
+.island {
+  position: absolute;
+  top: calc(var(--pw) * .026);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  height: calc(var(--pw) * .068);
+  border-radius: 999px;
+  background: #07080A;
+  z-index: 4;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05);
+}
+.island::after {
+  content: "";
+  position: absolute;
+  right: 9%;
+  top: 50%;
+  width: calc(var(--pw) * .019);
+  height: calc(var(--pw) * .019);
+  margin-top: calc(var(--pw) * -.0095);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 32%, #33465C 0%, #0A0E13 62%);
+}
+
+.scr-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.9cqw 8cqw 0;
+  height: 8.4cqw;
+  font-size: 2.9cqw;
+  font-weight: 500;
+  color: #3B372F;
+  letter-spacing: .01em;
+  flex: 0 0 auto;
+}
+.scr-icons { width: 11cqw; height: auto; display: block; }
+
+.scr-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 5.4cqw 8cqw 4cqw;
+}
+.scr-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+.scr-brand {
+  font-family: var(--mono);
+  font-size: 2.05cqw;
+  letter-spacing: .32em;
+  color: #9C8F78;
+}
+.scr-clock {
+  font-family: var(--mono);
+  font-size: 6.8cqw;
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: .95;
+  color: #17150F;
+  text-align: right;
+  flex: 0 0 auto;
+  padding-top: 1.2cqw;
+}
+.scr-clock small {
+  display: block;
+  font-size: 1.9cqw;
+  font-weight: 500;
+  letter-spacing: .2em;
+  color: #A2703B;
+  margin-top: .7cqw;
+}
+.scr-title {
+  margin: 1.8cqw 0 0;
+  font-size: 6.9cqw;
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  color: #17150F;
+}
+.scr-date {
+  margin-top: 1.1cqw;
+  font-size: 2.7cqw;
+  letter-spacing: -.01em;
+  color: #8E8676;
+}
+.scr-rule {
+  height: 1px;
+  margin: 4.2cqw 0 3.4cqw;
+  background: rgba(23, 21, 15, .14);
+}
+.scr-cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2cqw;
+  font-size: 2.75cqw;
+  color: #8E8676;
+}
+.scr-cap b { font-weight: 500; color: #A2703B; font-family: var(--mono); font-size: 2.7cqw; letter-spacing: 0; }
+
+.scr-chartwrap { flex: 1 1 auto; min-height: 26cqw; max-height: 52cqw; margin-top: 2.4cqw; display: flex; }
+.scr-chart { width: 100%; height: 100%; display: block; }
+.scr-chart .grid { stroke: rgba(23, 21, 15, .09); stroke-width: 1; }
+.scr-chart .area { fill: rgba(184, 141, 86, .16); opacity: 0; }
+.scr-chart .line {
+  fill: none;
+  stroke: #A2703B;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+}
+.screen.is-live .scr-chart .line { animation: drawLine 1.9s var(--ease) .25s forwards; }
+.screen.is-live .scr-chart .area { animation: fadeIn .9s ease 1.1s forwards; }
+.screen.is-live .scr-chart .dot { animation: fadeIn .6s ease 1.5s forwards; }
+.scr-chart .dot { fill: #F4F0E8; stroke: #A2703B; stroke-width: 1.7; opacity: 0; }
+@keyframes drawLine { to { stroke-dashoffset: 0; } }
+@keyframes fadeIn { to { opacity: 1; } }
+
+.scr-list { margin-top: 1.6cqw; }
+.scr-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 2.9cqw 0;
+  border-top: 1px solid rgba(23, 21, 15, .10);
+}
+.scr-row span:first-child { font-size: 2.75cqw; color: #8E8676; }
+.scr-row span:last-child { font-size: 3.1cqw; color: #17150F; font-weight: 500; letter-spacing: -.01em; }
+.scr-row em { font-style: normal; font-family: var(--mono); font-size: 2.9cqw; }
+
+.scr-check { margin-top: 1cqw; }
+.scr-check .scr-cap { margin-bottom: 1.2cqw; }
+.scr-check li {
+  display: flex;
+  align-items: center;
+  gap: 2.2cqw;
+  padding: 1.5cqw 0;
+  font-size: 2.85cqw;
+  color: #4A4438;
+  list-style: none;
+}
+.scr-check ul { margin: 0; padding: 0; }
+.scr-check li::before {
+  content: "";
+  width: 1.5cqw;
+  height: 1.5cqw;
+  border-radius: 50%;
+  background: #5C6A4A;
+  flex: 0 0 auto;
+}
+.scr-check li.warn::before { background: #B08044; }
+
+.scr-directive {
+  margin-top: 2.4cqw;
+  padding: 3.2cqw 3.4cqw;
+  border-radius: 2.4cqw;
+  background: rgba(184, 141, 86, .10);
+  border: 1px solid rgba(184, 141, 86, .26);
+}
+.scr-directive .d-cap {
+  font-family: var(--mono);
+  font-size: 2.1cqw;
+  letter-spacing: .22em;
+  color: #A2703B;
+}
+.scr-directive .d-txt {
+  margin-top: 1.2cqw;
+  font-size: 2.95cqw;
+  line-height: 1.5;
+  color: #2A241B;
+  letter-spacing: -.02em;
+}
+.scr-foot {
+  margin-top: auto;
+  padding-top: 3cqw;
+  font-family: var(--mono);
+  font-size: 2.1cqw;
+  letter-spacing: .14em;
+  color: #A79C88;
+}
+
+/* physical buttons */
+.phone-btn {
+  position: absolute;
+  width: calc(var(--pw) * .012);
+  border-radius: 2px;
+  background: linear-gradient(180deg, #4A4640, #16171A);
+  transform: translateZ(-1px);
+}
+.phone-btn--power { right: calc(var(--pw) * -.012); top: 24%; height: 12%; }
+.phone-btn--v1 { left: calc(var(--pw) * -.012); top: 19%; height: 5.5%; }
+.phone-btn--v2 { left: calc(var(--pw) * -.012); top: 27%; height: 9%; }
+
+/* specular sheen that follows the pointer */
+.sheen {
+  position: absolute;
+  inset: -6%;
+  border-radius: calc(var(--pw) * .15);
+  pointer-events: none;
+  background:
+    radial-gradient(46% 32% at calc(50% + var(--mx) * 34%) calc(50% + var(--my) * 30%),
+      rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, .05) 38%, rgba(255, 255, 255, 0) 68%),
+    linear-gradient(calc(115deg + var(--mx) * 18deg), rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 34%);
+  mix-blend-mode: screen;
+  z-index: 3;
+}
+
+/* floating glass chips (parallax layers) */
+.chip {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 240, 232, .16);
+  background: linear-gradient(158deg, rgba(38, 39, 44, .96), rgba(12, 13, 15, .92));
+  box-shadow: 0 20px 40px -22px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .10);
+  font-size: 9.5px;
+  letter-spacing: .02em;
+  color: #DCD5C8;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.chip b { font-family: var(--mono); font-weight: 400; color: var(--bronze-lt); letter-spacing: 0; }
+.chip::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--bronze);
+  flex: 0 0 auto;
+}
+.chip--1 { top: 6%; left: -14%; transform: translate3d(calc(var(--mx) * -16px), calc(var(--my) * -12px), 78px); }
+.chip--2 { top: 42%; right: -15%; transform: translate3d(calc(var(--mx) * 20px), calc(var(--my) * 10px), 58px); }
+.chip--3 { bottom: 8%; left: -8%; transform: translate3d(calc(var(--mx) * -10px), calc(var(--my) * 16px), 96px); }
+@media (max-width: 420px) {
+  .chip { font-size: 8.6px; padding: 6px 9px; }
+  .chip--1 { left: -10%; }
+  .chip--2 { right: -11%; }
+}
+
+.stage-hint {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+.stage-hint::before { content: "←"; margin-right: 8px; color: var(--bronze); opacity: .8; }
+.stage-hint::after { content: "→"; margin-left: 8px; color: var(--bronze); opacity: .8; }
+
+/* ---------- 5. ticker ---------- */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(244, 240, 232, .015);
+  padding-block: 13px;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+.ticker-track span {
+  position: relative;
+  padding-inline: 20px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: #86817A;
+  white-space: nowrap;
+}
+.ticker-track span::after {
+  content: "·";
+  position: absolute;
+  right: -2px;
+  color: var(--bronze);
+  opacity: .85;
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- 6. case study (paper) ---------- */
+.paper {
+  position: relative;
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("noise.png");
+  background-size: 160px 160px;
+  opacity: .35;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.paper > * { position: relative; }
+.paper .eyebrow { color: var(--bronze-dp); }
+.paper .sec-title { color: var(--paper-ink); }
+.paper .sec-lead { color: #5F584C; }
+
+.case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: -14px 0 28px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #8B8375;
+}
+.case-meta span { display: inline-flex; align-items: center; gap: 7px; }
+.case-meta span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: rgba(138, 90, 36, .55); }
+
+.tabs {
+  display: flex;
+  gap: 0;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--ink-line);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  position: relative;
+  flex: 0 0 auto;
+  margin: 0 26px 0 0;
+  padding: 0 0 13px;
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: -.02em;
+  color: #8B8375;
+  cursor: pointer;
+  transition: color .4s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.tab:last-child { margin-right: 0; }
+.tab .n { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; margin-right: 7px; opacity: .7; }
+.tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--paper-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .55s var(--ease);
+}
+.tab[aria-selected="true"] { color: var(--paper-ink); }
+.tab[aria-selected="true"]::after { transform: scaleX(1); }
+.tab:focus-visible { outline: 1px solid var(--bronze-dp); outline-offset: 4px; }
+
+.panel { display: none; padding-top: clamp(24px, 4vw, 34px); }
+.panel.is-active { display: block; }
+.case.is-live .panel.is-active { animation: panelIn .7s var(--ease) both; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.panel-h {
+  margin: 0 0 4px;
+  font-size: clamp(16px, 4.4vw, 20px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  color: var(--paper-ink);
+}
+.panel-sub { margin: 0 0 22px; font-size: 12.8px; line-height: 1.8; color: #6A6254; max-width: 46em; }
+
+/* price rows */
+.prows { display: grid; gap: 0; }
+.prow { display: grid; gap: 7px; padding: 13px 0; border-top: 1px solid var(--ink-line); }
+.prow:first-child { border-top: 0; }
+.prow-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.prow-name { font-size: 13.2px; letter-spacing: -.01em; color: #3E392F; }
+.prow-price { font-family: var(--mono); font-size: 12.6px; letter-spacing: 0; color: #17150F; white-space: nowrap; }
+.prow-bar { position: relative; height: 2px; border-radius: 2px; background: rgba(23, 21, 15, .09); }
+.prow-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w, 0%);
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(23, 21, 15, .42), rgba(23, 21, 15, .18));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.case.is-live .panel.is-active .prow-bar i { animation: growBar 1.1s var(--ease) var(--d, 0s) both; }
+@keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.prow-meta { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; color: #8B8375; }
+
+.prow.is-us { margin-inline: -12px; padding-inline: 12px; border-radius: 7px; background: linear-gradient(90deg, rgba(184, 141, 86, .14), rgba(184, 141, 86, 0) 78%); }
+.prow.is-us .prow-name { color: var(--bronze-dp); font-weight: 500; }
+.prow.is-us .prow-price { color: var(--bronze-dp); }
+.prow.is-us .prow-bar { background: rgba(138, 90, 36, .14); }
+.prow.is-us .prow-bar i { background: linear-gradient(90deg, #C08A4C, #A2703B); }
+.prow.is-ref { opacity: .72; }
+.prow.is-ref .prow-name, .prow.is-ref .prow-price { color: #6A6254; }
+
+/* chart figure */
+.chartfig { margin: 26px 0 0; }
+.chartfig svg { display: block; width: 100%; max-width: 520px; height: auto; }
+.chartfig .grid { stroke: rgba(23, 21, 15, .08); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chartfig .cline {
+  fill: none;
+  stroke: #A2703B;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+}
+.case.is-live .panel.is-active .cline { animation: drawLine 1.7s var(--ease) .2s forwards; }
+.chartfig .carea { fill: rgba(184, 141, 86, .13); opacity: 0; }
+.case.is-live .panel.is-active .carea { animation: fadeIn .9s ease .9s forwards; }
+.chartfig figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #8B8375;
+}
+
+.findings { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 0; }
+.findings li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--ink-line);
+  font-size: 13.2px;
+  line-height: 1.75;
+  color: #4A4438;
+}
+.findings li b { font-weight: 500; color: var(--paper-ink); }
+.findings .k {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .12em;
+  color: var(--bronze-dp);
+  padding-top: 4px;
+  white-space: nowrap;
+}
+
+/* cluster rows (panel 2) */
+.crows { display: grid; gap: 0; margin-top: 4px; }
+.crow { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 15px 0; border-top: 1px solid var(--ink-line); }
+.crow:first-child { border-top: 0; }
+.crow-name { font-size: 13.4px; color: var(--paper-ink); letter-spacing: -.015em; }
+.crow-name span { color: #8B8375; font-size: 12px; }
+.crow-count { font-family: var(--mono); font-size: 12px; color: var(--bronze-dp); white-space: nowrap; }
+.crow-bar { grid-column: 1 / -1; position: relative; height: 2px; border-radius: 2px; background: rgba(23, 21, 15, .09); }
+.crow-bar i { position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: 2px; background: linear-gradient(90deg, rgba(162, 112, 59, .85), rgba(162, 112, 59, .35)); transform: scaleX(0); transform-origin: left center; }
+.case.is-live .panel.is-active .crow-bar i { animation: growBar 1.1s var(--ease) var(--d, 0s) both; }
+.crow-fix { grid-column: 1 / -1; font-size: 12.4px; line-height: 1.7; color: #6A6254; }
+.crow-fix b { font-weight: 500; color: #3E392F; }
+
+.pullquote {
+  margin: 26px 0 0;
+  padding: 2px 0 2px 18px;
+  border-left: 1px solid rgba(138, 90, 36, .5);
+  font-size: clamp(15px, 4vw, 19px);
+  line-height: 1.7;
+  letter-spacing: -.03em;
+  color: #2A261E;
+}
+.pullquote cite {
+  display: block;
+  margin-top: 9px;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  color: #8B8375;
+}
+
+/* todo rows (panel 3) */
+.todos { display: grid; gap: 0; margin-top: 2px; }
+.todo { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 20px 0; border-top: 1px solid var(--ink-line); }
+.todo:first-child { border-top: 0; }
+.todo-n { font-family: var(--serif); font-size: 19px; line-height: 1.2; color: #B08A54; }
+.todo-t { margin: 0; font-size: 14.4px; font-weight: 500; letter-spacing: -.02em; color: var(--paper-ink); }
+.todo-d { margin: 7px 0 0; font-size: 12.8px; line-height: 1.8; color: #5F584C; }
+.todo-d b { font-weight: 500; color: #2A261E; }
+.todo-when {
+  display: inline-flex;
+  margin-top: 10px;
+  padding: 4px 9px;
+  border: 1px solid rgba(138, 90, 36, .3);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+  color: var(--bronze-dp);
+}
+.panel-foot {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink-line);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #8B8375;
+}
+
+/* ---------- 7. gallery (why it works) ---------- */
+.gal { display: grid; gap: clamp(28px, 6vw, 34px); }
+@media (min-width: 780px) {
+  .gal { grid-template-columns: repeat(12, 1fr); column-gap: clamp(16px, 2.4vw, 26px); align-items: start; }
+  .gal-a { grid-column: span 5; }
+  .gal-b { grid-column: span 4; margin-top: 46px; }
+  .gal-c { grid-column: span 3; margin-top: 96px; }
+}
+.shot { margin: 0; transform-style: preserve-3d; will-change: transform; }
+.shot-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #141518;
+  box-shadow: 0 34px 60px -34px rgba(0, 0, 0, .95), 0 2px 0 rgba(255, 255, 255, .04);
+}
+.shot-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .12);
+  pointer-events: none;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease), filter 1.4s var(--ease);
+  filter: saturate(1.02);
+}
+.shot:hover img { transform: scale(1.035); }
+.shot-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(38% 30% at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 62%);
+  opacity: 0;
+  transition: opacity .5s var(--ease);
+}
+.shot:hover .shot-glare { opacity: 1; }
+.cap { display: grid; gap: 6px; margin-top: 15px; transform: translateZ(22px); }
+.cap-top { display: flex; align-items: center; gap: 10px; }
+.cap-n {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: var(--bronze);
+}
+.cap-t { margin: 0; font-size: 14px; letter-spacing: -.025em; color: #DDD6C8; }
+.cap-d { margin: 0; font-size: 12.4px; line-height: 1.75; color: var(--muted-2); }
+
+.isnt {
+  margin: clamp(44px, 8vw, 76px) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.isnt li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.7;
+  color: #9E988E;
+}
+.isnt b { font-weight: 400; color: #E2DBCE; }
+.isnt .x { font-family: var(--mono); font-size: 11px; color: var(--bronze); padding-top: 3px; }
+@media (min-width: 780px) {
+  .isnt { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .isnt li:nth-child(1), .isnt li:nth-child(2) { border-top: 0; }
+}
+
+/* ---------- 8. plans ---------- */
+.plans { display: grid; gap: 14px; }
+@media (min-width: 880px) { .plans { grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; } }
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 4.2vw, 30px) clamp(20px, 4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(162deg, rgba(34, 36, 41, .70) 0%, rgba(13, 14, 17, .55) 100%);
+  box-shadow: 0 30px 60px -44px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .05);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color .5s var(--ease), box-shadow .5s var(--ease);
+}
+.plan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(44% 34% at var(--gx, 50%) var(--gy, 50%), rgba(244, 240, 232, .09), rgba(244, 240, 232, 0) 64%);
+  opacity: 0;
+  transition: opacity .5s var(--ease);
+}
+.plan:hover::after { opacity: 1; }
+.plan--pick {
+  border-color: rgba(184, 141, 86, .5);
+  background: linear-gradient(162deg, rgba(64, 48, 30, .62) 0%, rgba(17, 15, 13, .72) 100%);
+  box-shadow: 0 40px 80px -42px rgba(184, 141, 86, .75), inset 0 1px 0 rgba(216, 179, 131, .26);
+}
+.plan-badge {
+  position: absolute;
+  top: -10px;
+  right: 18px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #CC9E65, #A5763F);
+  color: #14100A;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  box-shadow: 0 10px 22px -12px rgba(184, 141, 86, .9);
+  transform: translateZ(34px);
+}
+.plan-name {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+.plan-for { margin: 8px 0 0; font-size: 12.6px; color: var(--muted-2); letter-spacing: -.01em; }
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 20px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(34px, 8.6vw, 42px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: var(--ivory);
+  transform: translateZ(18px);
+}
+.plan-price small { font-family: var(--sans); font-size: 11.5px; letter-spacing: .02em; color: var(--muted-2); }
+.plan-list { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; flex: 1 1 auto; }
+.plan-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 9px;
+  font-size: 12.8px;
+  line-height: 1.65;
+  color: #B3ACA1;
+}
+.plan-list li::before {
+  content: "";
+  width: 10px;
+  height: 1px;
+  margin-top: 9px;
+  background: var(--bronze);
+  opacity: .8;
+}
+.plan-cta { margin-top: 24px; }
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.terms li { display: inline-flex; align-items: center; gap: 7px; }
+.terms li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: rgba(184, 141, 86, .8); }
+
+/* ---------- 9. pilot ---------- */
+.pilot { position: relative; overflow: clip; }
+.pilot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 82% 8%, rgba(184, 141, 86, .18), rgba(184, 141, 86, 0) 62%),
+    radial-gradient(70% 60% at 8% 96%, rgba(184, 141, 86, .08), rgba(184, 141, 86, 0) 60%);
+}
+.pilot > * { position: relative; }
+.pilot-grid { display: grid; gap: clamp(26px, 5vw, 44px); }
+@media (min-width: 920px) {
+  .pilot-grid { grid-template-columns: 1fr 1.05fr; align-items: start; column-gap: 56px; }
+}
+
+.steps { margin: 26px 0 0; padding: 0; list-style: none; display: grid; }
+.steps li { display: grid; grid-template-columns: auto 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps .sn { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--bronze); padding-top: 4px; }
+.steps .st { font-size: 14px; color: #E4DED2; letter-spacing: -.02em; }
+.steps .sd { margin: 5px 0 0; font-size: 12.6px; line-height: 1.7; color: var(--muted-2); }
+
+.direct { margin-top: 26px; }
+.direct-t { font-family: var(--mono); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-2); }
+.direct-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.dlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-size: 12.5px;
+  text-decoration: none;
+  color: #D2CBBB;
+  transition: background-color .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease);
+}
+.dlink:hover { background: rgba(244, 240, 232, .07); border-color: rgba(244, 240, 232, .3); transform: translateY(-2px); }
+.dlink .ar { font-family: var(--mono); font-size: 11px; color: var(--bronze); }
+
+.formcard {
+  position: relative;
+  padding: clamp(22px, 4.4vw, 34px);
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  background: linear-gradient(165deg, rgba(32, 33, 38, .82) 0%, rgba(10, 11, 13, .74) 100%);
+  box-shadow: 0 50px 100px -60px #000, inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+.formcard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(150deg, rgba(216, 179, 131, .45), rgba(216, 179, 131, 0) 38%, rgba(216, 179, 131, 0) 66%, rgba(216, 179, 131, .18));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.formcard h3 { margin: 0; font-size: clamp(17px, 4.6vw, 21px); font-weight: 400; letter-spacing: -.035em; color: var(--ivory); }
+.formcard .fc-sub { margin: 8px 0 22px; font-size: 12.8px; line-height: 1.75; color: var(--muted); }
+
+.field { display: grid; gap: 7px; margin-bottom: 14px; }
+.field label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+.field label .opt { color: var(--muted-2); letter-spacing: .12em; }
+.field input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 9px;
+  background: rgba(244, 240, 232, .045);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 15px;
+  letter-spacing: -.01em;
+  transition: border-color .35s var(--ease), background-color .35s var(--ease);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field input::placeholder { color: #6C6862; }
+.field input:focus { outline: none; border-color: rgba(184, 141, 86, .7); background: rgba(244, 240, 232, .075); }
+.field.has-err input { border-color: rgba(201, 123, 87, .8); }
+.err { font-size: 11.5px; color: #D2886A; letter-spacing: -.01em; }
+.err[hidden] { display: none; }
+.form-note { margin: 12px 0 0; font-size: 11px; line-height: 1.7; color: var(--muted-2); }
+
+/* confirmation state */
+.done { display: none; }
+.done.is-on { display: block; animation: panelIn .6s var(--ease) both; }
+.done-check { width: 46px; height: 46px; display: block; }
+.done-check circle {
+  fill: none;
+  stroke: var(--bronze);
+  stroke-width: 1.4;
+  opacity: .4;
+  transform-origin: 50% 50%;
+  transform: scale(.86);
+  transition: transform .6s var(--ease) .05s;
+}
+.done.is-on .done-check circle { transform: scale(1); }
+.done-check path {
+  fill: none;
+  stroke: var(--bronze-lt);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.done.is-on .done-check path { animation: drawLine .7s var(--ease) .35s forwards; }
+.done h3 { margin: 16px 0 0; font-size: clamp(17px, 4.6vw, 21px); font-weight: 400; letter-spacing: -.035em; color: var(--ivory); }
+.done p { margin: 9px 0 0; font-size: 12.8px; line-height: 1.8; color: var(--muted); }
+.done-msg {
+  margin: 18px 0 0;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .34);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.85;
+  color: #D6CEBF;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.done-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+.done-actions .btn { flex: 1 1 auto; }
+.done-blog { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 12.5px; color: #C9C2B4; text-decoration: none; border-bottom: 1px solid rgba(184, 141, 86, .5); padding-bottom: 2px; }
+.done-reset { margin-top: 18px; padding: 0; border: 0; background: none; font-size: 11.5px; color: var(--muted-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.copy-note { margin: 10px 0 0; font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--bronze); min-height: 14px; }
+
+/* ---------- 10. footer ---------- */
+.ftr {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(38px, 6vw, 56px) calc(env(safe-area-inset-bottom, 0px) + 44px);
+}
+.ftr-in { display: grid; gap: 26px; }
+.ftr-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.ftr-seal { width: 46px; height: 46px; border-radius: 50%; display: block; flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(244, 240, 232, .14); }
+.ftr-name { font-family: var(--serif); font-size: 19px; letter-spacing: .02em; }
+.ftr-name .dot { color: var(--bronze); }
+.ftr-tag { margin: 3px 0 0; font-size: 11.5px; color: var(--muted-2); letter-spacing: .01em; }
+.ftr-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.ftr-links a {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .35s var(--ease);
+}
+.ftr-links a:hover { color: var(--ivory); }
+.ftr-fine {
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  line-height: 1.85;
+  color: #6F6B64;
+  max-width: 60em;
+}
+.ftr-copy { font-family: var(--mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: #5D5953; }
+@media (max-width: 899px) {
+  .ftr { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px); }
+}
+
+/* ---------- 11. mobile sticky bar ---------- */
+.mbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px var(--pad) calc(env(safe-area-inset-bottom, 0px) + 10px);
+  background: linear-gradient(0deg, rgba(9, 10, 12, .97) 30%, rgba(9, 10, 12, .72) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+  border-top: 1px solid var(--line);
+  transform: translateY(130%);
+  transition: transform .55s var(--ease);
+}
+.mbar.is-on { transform: translateY(0); }
+.mbar-t { font-size: 11.5px; line-height: 1.4; color: #B7B0A4; }
+.mbar-t b { display: block; font-size: 12.5px; font-weight: 400; color: var(--ivory); }
+@media (min-width: 900px) { .mbar { display: none; } }
+
+/* ---------- 11-1. brand film ---------- */
+.film { position: relative; padding-block: clamp(44px, 8vw, 80px) 0; }
+.film-head { display: grid; gap: 14px; }
+.film-title {
+  margin: 0;
+  font-size: clamp(1.45rem, 4.8vw, 2.1rem);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -.038em;
+  color: var(--ivory);
+}
+.film-frame {
+  position: relative;
+  margin-top: clamp(18px, 3vw, 26px);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(216, 179, 131, .22);
+  background: #0A0B0C url("v3-feed-1.jpg") center / cover no-repeat;
+  box-shadow:
+    0 70px 130px -80px rgba(184, 141, 86, .45),
+    0 40px 80px -60px rgba(0, 0, 0, .95),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+  aspect-ratio: 16 / 9;
+}
+.film-frame video,
+.film-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: transparent;
+}
+.film-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 141, 86, .42);
+  background: rgba(184, 141, 86, .12);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+.film-audio-btn:hover {
+  background: rgba(184, 141, 86, .24);
+  border-color: rgba(184, 141, 86, .7);
+}
+.film-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(244, 240, 232, .10);
+}
+.film-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 13px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.film-bar .fb-l { display: inline-flex; align-items: center; gap: 9px; }
+.film-bar .fb-l::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--bronze); }
+
+/* ---------- 12. reveal ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .95s var(--ease) var(--rd, 0ms), transform .95s var(--ease) var(--rd, 0ms);
+}
+[data-reveal].in { opacity: 1; transform: none; }
+
+/* ---------- 13. anchor offset ---------- */
+[id] { scroll-margin-top: 78px; }
+
+/* ---------- 14. reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .screen .scr-chart .line, .chartfig .cline { stroke-dashoffset: 0 !important; }
+  .screen .scr-chart .area, .screen .scr-chart .dot, .chartfig .carea { opacity: 1 !important; }
+  .prow-bar i, .crow-bar i { transform: scaleX(1) !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+  .phone-wrap { animation: none; }
+  .ticker-track { animation: none; }
+}
+/* ---------- 15. small utilities ---------- */
+@supports not (width: 1cqw) {
+  .scr-main { display: none; }
+  .screen { background: #F4F0E8 url("v3-feed-2.jpg") center / cover no-repeat; }
+}
+.dim { color: #8B8375; }
+.us-ink { color: #8A5A24; }
+.prow.is-us .prow-name .us-ink-b { color: #A2703B; }
+.emph { color: #E4DED2; font-weight: 400; }
+.pilot-copy .sec-title { margin-top: 14px; }
+.pilot-copy .sec-lead { margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<!-- ============================ HEADER ============================ -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top" aria-label="셀러브리핑 홈">
+      <span class="logo-mark">SB<span class="dot">.</span></span>
+      <span class="logo-rule" aria-hidden="true"></span>
+      <span class="logo-word">SELLER BRIEFING</span>
+    </a>
+    <div class="hdr-right">
+      <nav class="nav" aria-label="주요 섹션">
+        <a href="#case">리포트 예시</a>
+        <a href="#why">왜 통하는가</a>
+        <a href="#plans">요금</a>
+      </nav>
+      <a class="btn btn--bronze btn--sm" href="#pilot">무료 파일럿 신청</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">Competitor briefing · 08:00 daily</p>
+      <h1 class="hero-title">
+        <span class="l1">매일 아침 8시,</span>
+        <span class="l2">경쟁사가 보입니다.</span>
+      </h1>
+      <p class="hero-sub">경쟁 5곳의 <span class="hl">가격 · 쿠폰 · 배송비 · 출고 마감</span>과 별점 1~3점 리뷰를 매일 같은 시간에 정리해, 오늘 상세페이지에서 고칠 문구까지 한 장으로 보냅니다.</p>
+      <p class="hero-meta">
+        <span>1–3인 셀러</span>
+        <span>스마트스토어 · 쿠팡</span>
+        <span>공개 화면만 확인</span>
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn--bronze" href="#pilot">무료 2주 파일럿 신청</a>
+        <a class="btn btn--ghost" href="#case">샘플 리포트 보기</a>
+      </div>
+      <p class="hero-note">첫 2주 무료 · 결제 정보 불필요 · 해지 익월, 위약금 없음</p>
+    </div>
+
+    <div class="stage" id="stage" aria-label="셀러브리핑 리포트 목업. 좌우로 드래그하면 기울어집니다.">
+      <div class="stage-glow" aria-hidden="true"></div>
+      <div class="stage-ring" aria-hidden="true"></div>
+      <div class="stage-ring stage-ring--2" aria-hidden="true"></div>
+
+      <div class="phone-wrap">
+        <div class="phone" id="phone">
+          <div class="phone-body">
+            <div class="screen" id="screen">
+              <div class="island" aria-hidden="true"></div>
+              <div class="scr-status">
+                <span>8:00</span>
+                <svg class="scr-icons" viewBox="0 0 44 12" aria-hidden="true">
+                  <g fill="#3B372F">
+                    <rect x="0" y="7.4" width="2.4" height="3.6" rx=".7"/>
+                    <rect x="3.8" y="5.4" width="2.4" height="5.6" rx=".7"/>
+                    <rect x="7.6" y="3.4" width="2.4" height="7.6" rx=".7"/>
+                    <rect x="11.4" y="1.4" width="2.4" height="9.6" rx=".7"/>
+                  </g>
+                  <g fill="none" stroke="#3B372F" stroke-width="1.1" stroke-linecap="round">
+                    <path d="M18.4 4.6a6.4 6.4 0 0 1 8.6 0"/>
+                    <path d="M20 7a3.9 3.9 0 0 1 5.4 0"/>
+                  </g>
+                  <circle cx="22.7" cy="9.6" r=".9" fill="#3B372F"/>
+                  <rect x="31.4" y="2.6" width="11" height="6.6" rx="2" fill="none" stroke="#3B372F" stroke-width="1"/>
+                  <rect x="32.8" y="4" width="6.6" height="3.8" rx="1" fill="#3B372F"/>
+                  <rect x="43" y="4.6" width="1" height="2.6" rx=".5" fill="#3B372F"/>
+                </svg>
+              </div>
+
+              <div class="scr-main">
+                <div class="scr-top">
+                  <div>
+                    <div class="scr-brand">SELLER BRIEFING</div>
+                    <h3 class="scr-title">오늘의 브리핑</h3>
+                    <div class="scr-date" id="scrDate">12월 15일 화요일 · 오전 8:00</div>
+                  </div>
+                  <div class="scr-clock" aria-label="오전 8시">08:00<small>AM · DAILY</small></div>
+                </div>
+                <div class="scr-rule" aria-hidden="true"></div>
+
+                <div class="scr-cap"><span>경쟁 최저가 추이</span><b>최근 7일</b></div>
+                <div class="scr-chartwrap">
+                <svg class="scr-chart" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+                  <g class="grid">
+                    <line x1="0" y1="18" x2="300" y2="18"/>
+                    <line x1="0" y1="40" x2="300" y2="40"/>
+                    <line x1="0" y1="62" x2="300" y2="62"/>
+                    <line x1="0" y1="84" x2="300" y2="84"/>
+                  </g>
+                  <path class="area" d="M2,74 L39,70 L76,72 L113,61 L150,64 L187,52 L224,49 L261,37 L298,27 L298,90 L2,90 Z"/>
+                  <path class="line" pathLength="1" d="M2,74 L39,70 L76,72 L113,61 L150,64 L187,52 L224,49 L261,37 L298,27"/>
+                  <circle class="dot" cx="298" cy="27" r="2.6"/>
+                </svg>
+                </div>
+
+                <div class="scr-list">
+                  <div class="scr-row"><span>내 가격 순위</span><span>5곳 중 2번째</span></div>
+                  <div class="scr-row"><span>최저가와 차이</span><span><em>+19,000</em>원</span></div>
+                  <div class="scr-row"><span>오늘 고칠 문구</span><span><em>3</em>개</span></div>
+                </div>
+
+                <div class="scr-check">
+                  <div class="scr-cap"><span>첫 화면 점검</span><b>3</b></div>
+                  <ul>
+                    <li>대표 이미지 · 흰 배경</li>
+                    <li>상단 3줄에 핵심 문구</li>
+                    <li class="warn">배송 문구 위치</li>
+                  </ul>
+                </div>
+
+                <div class="scr-directive">
+                  <div class="d-cap">오늘의 지시</div>
+                  <div class="d-txt">‘오늘출발 08:00’을 첫 화면 배지로 올리세요</div>
+                </div>
+
+                <div class="scr-foot">매일 오전 8시 · sellerbriefing.kr</div>
+              </div>
+            </div>
+          </div>
+          <span class="phone-btn phone-btn--power" aria-hidden="true"></span>
+          <span class="phone-btn phone-btn--v1" aria-hidden="true"></span>
+          <span class="phone-btn phone-btn--v2" aria-hidden="true"></span>
+          <span class="sheen" aria-hidden="true"></span>
+        </div>
+
+        <span class="chip chip--1"><b>−1,000</b> 경쟁사 인하</span>
+        <span class="chip chip--2"><b>2건</b> 신규 저평점</span>
+        <span class="chip chip--3"><b>08:00</b> 출고 마감</span>
+      </div>
+
+      <div class="stage-shadow" aria-hidden="true"></div>
+      <div class="stage-hint">Drag to tilt</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TICKER ============================ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>가격 변동</span><span>쿠폰</span><span>배송비</span><span>출고 마감</span><span>저평점 리뷰</span><span>Q&amp;A 공백</span><span>첫 화면 문구</span>
+    <span>가격 변동</span><span>쿠폰</span><span>배송비</span><span>출고 마감</span><span>저평점 리뷰</span><span>Q&amp;A 공백</span><span>첫 화면 문구</span>
+    <span>가격 변동</span><span>쿠폰</span><span>배송비</span><span>출고 마감</span><span>저평점 리뷰</span><span>Q&amp;A 공백</span><span>첫 화면 문구</span>
+    <span>가격 변동</span><span>쿠폰</span><span>배송비</span><span>출고 마감</span><span>저평점 리뷰</span><span>Q&amp;A 공백</span><span>첫 화면 문구</span>
+  </div>
+</div>
+
+<!-- ============================ BRAND FILM ============================ -->
+<section class="film" id="film">
+  <div class="wrap">
+    <div class="film-head" data-reveal>
+      <p class="eyebrow">00 — Brand film</p>
+      <h2 class="film-title">매일 아침 도착하는 한 장은, 이렇게 생겼습니다.</h2>
+    </div>
+    <div class="film-frame" data-reveal style="--rd:90ms">
+      <img src="brand-intro.webp" alt="셀러브리핑 브랜드 필름">
+      <audio id="brandAudio" src="brand-intro.mp3" preload="metadata"></audio>
+    </div>
+    <div class="film-bar">
+      <span class="fb-l">Seller Briefing — Brand film</span>
+      <span>00:08</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CASE STUDY ============================ -->
+<section class="sec paper case" id="case">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">01 — Real case study</p>
+      <h2 class="sec-title">실제 분석은<br>이렇게 옵니다.</h2>
+      <p class="sec-lead">원목 도마를 만드는 1인 공방 스토어를 공개 화면에서 확인한 사례입니다. 리뷰 447건 · 평점 4.84, 나쁘지 않은 숫자에서 출발합니다. 업체명은 익명으로 처리했습니다.</p>
+    </header>
+
+    <div class="case-meta" data-reveal>
+      <span>2026.12.15 20:37 확인</span>
+      <span>스마트스토어 공개 화면</span>
+      <span>수치는 확인 시점 기준</span>
+    </div>
+
+    <div class="tabs" role="tablist" id="tabs" aria-label="샘플 리포트 구성">
+      <button class="tab" role="tab" id="tab1" data-panel="pan1" aria-controls="pan1" aria-selected="true" tabindex="0"><span class="n">01</span>가격 비교</button>
+      <button class="tab" role="tab" id="tab2" data-panel="pan2" aria-controls="pan2" aria-selected="false" tabindex="-1"><span class="n">02</span>저평점 분석</button>
+      <button class="tab" role="tab" id="tab3" data-panel="pan3" aria-controls="pan3" aria-selected="false" tabindex="-1"><span class="n">03</span>오늘 고칠 3줄</button>
+    </div>
+
+    <!-- panel 1 -->
+    <div class="panel is-active" id="pan1" role="tabpanel" aria-labelledby="tab1">
+      <p class="panel-h">가격으로 이길 자리가 아닙니다.</p>
+      <p class="panel-sub">같은 검색 결과에 노출되는 5곳을 나란히 놓았습니다. 우리는 위에서 두 번째로 비싸고, 바로 위에는 평점 4.89 · 리뷰 1,166건의 스토어가 있습니다.</p>
+
+      <figure class="chartfig">
+        <svg viewBox="0 0 320 110" role="img" aria-label="같은 검색 결과 안 6개 상품의 가격 사다리. 50,000원에서 69,000원까지 완만하게 오르다가 마지막 149,000원에서 크게 뛰는 모양.">
+          <g class="grid">
+            <line x1="0" y1="20" x2="320" y2="20"/>
+            <line x1="0" y1="48" x2="320" y2="48"/>
+            <line x1="0" y1="76" x2="320" y2="76"/>
+            <line x1="0" y1="104" x2="320" y2="104"/>
+          </g>
+          <path class="carea" d="M20,91.4 L76,88.6 L132,84.2 L188,77.5 L244,76.8 L300,19.4 L300,110 L20,110 Z"/>
+          <path class="cline" pathLength="1" d="M20,91.4 L76,88.6 L132,84.2 L188,77.5 L244,76.8 L300,19.4"/>
+          <g fill="#F2EDE3" stroke="#A2703B" stroke-width="1.6">
+            <circle cx="20" cy="91.4" r="3"/>
+            <circle cx="76" cy="88.6" r="3"/>
+            <circle cx="132" cy="84.2" r="3"/>
+            <circle cx="244" cy="76.8" r="3"/>
+            <circle cx="300" cy="19.4" r="3"/>
+          </g>
+          <circle cx="188" cy="77.5" r="8" fill="none" stroke="#8A5A24" stroke-width="1" opacity=".35"/>
+          <circle cx="188" cy="77.5" r="4.2" fill="#A2703B"/>
+        </svg>
+        <figcaption><span>같은 검색 결과의 가격 사다리 · 낮은 순</span><span>청동 점이 우리 상품</span></figcaption>
+      </figure>
+
+      <div class="prows">
+        <div class="prow">
+          <div class="prow-top"><span class="prow-name">바우하우스 원목도마 <span class="dim">월넛 36×19</span></span><span class="prow-price">50,000</span></div>
+          <div class="prow-bar"><i style="--w:33.3%; --d:.05s"></i></div>
+          <div class="prow-meta">평점 4.89 · 리뷰 1,004건 · 출고 마감 미표기</div>
+        </div>
+        <div class="prow">
+          <div class="prow-top"><span class="prow-name">파블로도마 <span class="dim">느티나무 소형 + 거치대</span></span><span class="prow-price">53,800</span></div>
+          <div class="prow-bar"><i style="--w:35.9%; --d:.12s"></i></div>
+          <div class="prow-meta">평점 4.82 · 리뷰 1,864건 · 출고 마감 12:00</div>
+        </div>
+        <div class="prow">
+          <div class="prow-top"><span class="prow-name">COMMA. <span class="dim">월넛 양면 대형</span></span><span class="prow-price">59,900</span></div>
+          <div class="prow-bar"><i style="--w:39.9%; --d:.19s"></i></div>
+          <div class="prow-meta">평점 4.77 · 리뷰 4,999건 · 무료교환반품 · 출고 마감 16:00</div>
+        </div>
+        <div class="prow is-us">
+          <div class="prow-top"><span class="prow-name">우리 (분석 대상) <span class="us-ink-b">통원목 시그니처</span></span><span class="prow-price">69,000</span></div>
+          <div class="prow-bar"><i style="--w:46%; --d:.26s"></i></div>
+          <div class="prow-meta">평점 4.84 · 리뷰 447건 · <b class="us-ink">오늘출발 08:00</b></div>
+        </div>
+        <div class="prow">
+          <div class="prow-top"><span class="prow-name">신현공예 <span class="dim">월넛 사각 중 · 황동발</span></span><span class="prow-price">70,000</span></div>
+          <div class="prow-bar"><i style="--w:46.7%; --d:.33s"></i></div>
+          <div class="prow-meta">평점 4.89 · 리뷰 1,166건 · 출고 마감 09:00</div>
+        </div>
+        <div class="prow is-ref">
+          <div class="prow-top"><span class="prow-name">참고 · 매스티지우드 <span class="dim">엔드그레인 976 L</span></span><span class="prow-price">149,000</span></div>
+          <div class="prow-bar"><i style="--w:99.3%; --d:.4s"></i></div>
+          <div class="prow-meta">평점 4.91 · 리뷰 268건 · 같은 검색 화면에 노출</div>
+        </div>
+      </div>
+
+      <ul class="findings">
+        <li><span class="k">가격</span><span><b>5곳 중 2번째로 비쌉니다.</b> 바로 위 70,000원은 평점 4.89 · 리뷰 1,166건 — 같은 값에 더 강한 상대가 있습니다.</span></li>
+        <li><span class="k">충돌</span><span>가격을 내리면 5만 원대와 정면으로 만납니다. 그 구간에는 리뷰 1,000~5,000건의 스토어가 이미 버티고 있습니다.</span></li>
+        <li><span class="k">앵커</span><span>같은 화면에 <b>149,000원 엔드그레인</b>이 함께 노출됩니다. “엔드그레인은 15만 원대, 통원목 시그니처는 6만 원대”가 통하는 자리입니다.</span></li>
+      </ul>
+      <p class="panel-foot">확인 2026.12.15 20:37 KST · 네이버 검색 쇼핑 영역 및 각 상품 공개 화면</p>
+    </div>
+
+    <!-- panel 2 -->
+    <div class="panel" id="pan2" role="tabpanel" aria-labelledby="tab2">
+      <p class="panel-h">447건 중 8건, 1.8%.</p>
+      <p class="panel-sub">비율로는 무시할 만하지만, 구매 직전 고객이 가장 먼저 클릭하는 것이 ‘평점 낮은순’입니다. 8건을 다 읽으면 불만은 네 덩어리로 정리됩니다.</p>
+
+      <div class="crows">
+        <div class="crow">
+          <span class="crow-name">평평하지 않음 · 흔들림 <span>— 휨·들뜸</span></span>
+          <span class="crow-count">2건</span>
+          <div class="crow-bar"><i style="--w:25%; --d:.05s"></i></div>
+          <p class="crow-fix"><b>고칠 곳 —</b> 출고 전 수평 검수 안내 · 수령 7일 내 휨 확인 시 무상 교환 · 조리대에는 실리콘 매트</p>
+        </div>
+        <div class="crow">
+          <span class="crow-name">사이즈 실감 차이 <span>— “생각보다 작다”</span></span>
+          <span class="crow-count">2건</span>
+          <div class="crow-bar"><i style="--w:25%; --d:.12s"></i></div>
+          <p class="crow-fix"><b>고칠 곳 —</b> 실물 비교 컷(성인 손 · 김치통 · 양파 3개) · 옵션명에 cm 병기 · 사이즈 선택 가이드</p>
+        </div>
+        <div class="crow">
+          <span class="crow-name">색 · 흠 <span>— 변목·흑점</span></span>
+          <span class="crow-count">1건</span>
+          <div class="crow-bar"><i style="--w:12.5%; --d:.19s"></i></div>
+          <p class="crow-fix"><b>고칠 곳 —</b> 원목 편차 안내와 교환 기준 수치화 (기준값은 대표님 결정)</p>
+        </div>
+        <div class="crow">
+          <span class="crow-name">내용은 긍정, 별점만 낮음 <span>— 기대치 관리</span></span>
+          <span class="crow-count">3건</span>
+          <div class="crow-bar"><i style="--w:37.5%; --d:.26s"></i></div>
+          <p class="crow-fix"><b>고칠 곳 —</b> 원목 편차·오일 안내를 결제 전에 노출. <span class="us-ink">상품 불만이 아니라 별점 선택 실수입니다</span></p>
+        </div>
+      </div>
+
+      <blockquote class="pullquote">
+        “이거 중심이 안잡혀있어요.. 계속 흔들리네요”
+        <cite>별점 2점 · 2019.12.18 · 원문 그대로</cite>
+      </blockquote>
+      <p class="panel-foot">저평점 리뷰 8건은 평점 낮은순 정렬에서 원문 전체를 확인</p>
+    </div>
+
+    <!-- panel 3 -->
+    <div class="panel" id="pan3" role="tabpanel" aria-labelledby="tab3">
+      <p class="panel-h">오늘 고칠 3줄.</p>
+      <p class="panel-sub">리포트는 지적에서 끝나지 않습니다. 무엇을, 어디에, 어떤 문구로 넣을지까지 내려옵니다. 아래는 실제 리포트의 마지막 장입니다.</p>
+
+      <div class="todos">
+        <div class="todo">
+          <span class="todo-n">1</span>
+          <div>
+            <p class="todo-t">첫 화면 3줄에 강점을 고정하세요</p>
+            <p class="todo-d">① <b>100% 심재 — 변재가 섞여 있으면 무료 반품·환불</b> ② 무료 이름 각인(금장) · 한지 포장 ③ 무료 연마 A/S. 19,000원 차이를 설명하는 문장이 지금은 상세페이지 중반에만 있습니다.</p>
+            <span class="todo-when">1시간</span>
+          </div>
+        </div>
+        <div class="todo">
+          <span class="todo-n">2</span>
+          <div>
+            <p class="todo-t">‘오늘출발 08:00’을 배지로 올리세요</p>
+            <p class="todo-d">확인된 경쟁 4곳의 출고 마감은 <b>09:00 · 12:00 · 16:00 · 미표기</b>. 이 스토어가 가장 빠른데, 지금 첫 화면에는 그 문구가 없습니다. 썸네일·첫 화면·옵션 상단 세 곳.</p>
+            <span class="todo-when">30분</span>
+          </div>
+        </div>
+        <div class="todo">
+          <span class="todo-n">3</span>
+          <div>
+            <p class="todo-t">‘휨’ 대응 3종 문구를 넣으세요</p>
+            <p class="todo-d">출고 전 수평 검수 / 수령 7일 내 휨 확인 시 무상 교환 / 조리대에는 실리콘 매트. 저평점 2건이 여기서 나왔고, <b>COMMA.의 ‘무료교환반품’ 배지</b>에 대응하는 문구입니다.</p>
+            <span class="todo-when">1시간</span>
+          </div>
+        </div>
+      </div>
+      <p class="panel-foot">모든 항목에 근거가 된 화면·리뷰 원문과 확인 시각을 함께 붙입니다</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WHY IT WORKS ============================ -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">02 — Why it works</p>
+      <h2 class="sec-title">읽는 데 10분,<br>오늘 고칠 것 하나.</h2>
+      <p class="sec-lead">숫자만 보여주지 않습니다. 근거가 된 문장, 확인한 시각, 어디를 고칠지까지 함께 보냅니다. 가격도 판매량도 약속하지 않습니다 — 결정은 사장님이 하시면 됩니다.</p>
+    </header>
+
+    <div class="gal">
+      <figure class="shot gal-a" data-tilt="5">
+        <div class="shot-frame">
+          <img src="v3-feed-1.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="어두운 스튜디오 책상 위의 노트북과 커피. 매일 아침 8시, 경쟁사가 보입니다.">
+          <span class="shot-glare" aria-hidden="true"></span>
+        </div>
+        <figcaption class="cap">
+          <div class="cap-top"><span class="cap-n">01</span><p class="cap-t">아침 8시, 하루가 시작되기 전에</p></div>
+          <p class="cap-d">매일 같은 시간, 같은 형식. 오늘 바꿀 것이 맨 위에 오고, 가격이 움직인 날은 그 항목이 1번이 됩니다.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="shot gal-b" data-tilt="6">
+        <div class="shot-frame">
+          <img src="v3-feed-2.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="트래버틴 위에 세워진 아이폰. 화면에 오늘의 브리핑 리포트가 떠 있습니다.">
+          <span class="shot-glare" aria-hidden="true"></span>
+        </div>
+        <figcaption class="cap">
+          <div class="cap-top"><span class="cap-n">02</span><p class="cap-t">같은 가격, 다른 첫 화면</p></div>
+          <p class="cap-d">5곳을 나란히 놓으면 우리 위치가 보입니다. 싸우지 않아도 되는 자리를 찾아 드립니다.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="shot gal-c" data-tilt="7">
+        <div class="shot-frame">
+          <img src="v3-feed-3.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="아이보리 벽과 노트, 화병. 첫 2주, 부담 없이 먼저.">
+          <span class="shot-glare" aria-hidden="true"></span>
+        </div>
+        <figcaption class="cap">
+          <div class="cap-top"><span class="cap-n">03</span><p class="cap-t">첫 2주는 결제 없이</p></div>
+          <p class="cap-d">결제 정보 없이 14일. 계속할지는 리포트를 받아 보고 그때 정하시면 됩니다.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <ul class="isnt" data-reveal>
+      <li><span class="x">×</span><span>매출·판매량을 약속하지 않습니다. <b>판단 근거를 드리고 결정은 사장님이 합니다.</b></span></li>
+      <li><span class="x">×</span><span>스토어 계정에 로그인하지 않습니다. <b>공개된 화면만 봅니다.</b></span></li>
+      <li><span class="x">×</span><span>대량 자동 수집(크롤링)을 하지 않습니다. <b>사람이 확인하고 시각을 적습니다.</b></span></li>
+      <li><span class="x">×</span><span>확인하지 못한 값은 <b>“미확인”</b>으로 적습니다. 추정으로 채우지 않습니다.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ PLANS ============================ -->
+<section class="sec" id="plans">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow">03 — Plans</p>
+      <h2 class="sec-title">필요한 만큼만,<br>매달 정리해서.</h2>
+      <p class="sec-lead">모든 요금제에 셋업비 0원, 첫 2주 무료. 스토어 규모에 따라 필요 없는 항목은 빼고 제안합니다.</p>
+    </header>
+
+    <div class="plans" data-reveal style="--rd:80ms">
+      <article class="plan" data-tilt="6">
+        <span class="plan-name">Light</span>
+        <p class="plan-for">주 1회 · 경쟁 3곳</p>
+        <p class="plan-price">99,000<small>원 / 월</small></p>
+        <ul class="plan-list">
+          <li>경쟁 3곳 가격·배송비 비교</li>
+          <li>저평점 리뷰 요약</li>
+          <li>실행 포인트 3개</li>
+          <li>월 4회 리포트</li>
+        </ul>
+        <div class="plan-cta"><a class="btn btn--ghost btn--block btn--sm" href="#pilot">라이트로 시작</a></div>
+      </article>
+
+      <article class="plan plan--pick" data-tilt="7">
+        <span class="plan-badge">추천</span>
+        <span class="plan-name">Standard</span>
+        <p class="plan-for">평일 매일 · 경쟁 5곳</p>
+        <p class="plan-price">190,000<small>원 / 월</small></p>
+        <ul class="plan-list">
+          <li>경쟁 5곳 + 출고 마감 비교</li>
+          <li>신규 저평점 리뷰 즉시 알림</li>
+          <li>상세페이지 카피·이미지 순서 개선안 (주 1회)</li>
+          <li>월 20회 리포트</li>
+        </ul>
+        <div class="plan-cta"><a class="btn btn--bronze btn--block btn--sm" href="#pilot">스탠다드로 시작</a></div>
+      </article>
+
+      <article class="plan" data-tilt="6">
+        <span class="plan-name">Pro</span>
+        <p class="plan-for">매일 + 실시간 알림</p>
+        <p class="plan-price">290,000<small>원 / 월</small></p>
+        <ul class="plan-list">
+          <li>가격 변동 ±2% 실시간 알림</li>
+          <li>리뷰 답글 초안 제공</li>
+          <li>월 1회 30분 화상 정리</li>
+          <li>상품 5개 이상 · 쿠팡 병행</li>
+        </ul>
+        <div class="plan-cta"><a class="btn btn--ghost btn--block btn--sm" href="#pilot">프로로 시작</a></div>
+      </article>
+    </div>
+
+    <ul class="terms" data-reveal>
+      <li>VAT 별도</li>
+      <li>셋업비 0원</li>
+      <li>첫 2주 무료 · 결제 정보 불필요</li>
+      <li>3개월 선결제 10% 할인</li>
+      <li>해지 익월 · 위약금 없음</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ PILOT ============================ -->
+<section class="sec pilot" id="pilot">
+  <div class="wrap">
+    <div class="pilot-grid">
+      <div class="pilot-copy" data-reveal>
+        <p class="eyebrow">04 — Free pilot</p>
+        <h2 class="sec-title">첫 2주,<br>부담 없이 먼저.</h2>
+        <p class="sec-lead">스토어 주소만 주시면 됩니다. 분석 전에 예시 리포트 한 장을 먼저 보내 드리고, 그다음 14일 동안 매일 아침 8시에 도착합니다.</p>
+
+        <ol class="steps">
+          <li><span class="sn">01</span><div><div class="st">신청</div><p class="sd">스토어 주소와 연락받을 곳만 남겨 주세요.</p></div></li>
+          <li><span class="sn">02</span><div><div class="st">샘플</div><p class="sd">분석 전에 예시 리포트 1장(다른 스토어 기준)을 먼저 보냅니다.</p></div></li>
+          <li><span class="sn">03</span><div><div class="st">시작</div><p class="sd">무료 2주 동안 매일 아침 8시, 리포트 1장.</p></div></li>
+          <li><span class="sn">04</span><div><div class="st">결정</div><p class="sd">14일 뒤 계속할지 정하시면 됩니다. 결제 정보는 그때까지 필요 없습니다.</p></div></li>
+        </ol>
+
+        <div class="direct">
+          <div class="direct-t">바로 연락하기</div>
+          <div class="direct-links">
+            <a class="dlink" href="https://www.instagram.com/sellerbriefing.kr/" target="_blank" rel="noopener">인스타그램 <span class="ar">DM →</span></a>
+            <a class="dlink" href="https://blog.naver.com/today_note1/224517771962" target="_blank" rel="noopener">네이버 블로그 <span class="ar">보기 →</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="formcard" data-reveal style="--rd:110ms">
+        <form id="pilotForm" novalidate>
+          <h3>무료 파일럿 신청</h3>
+          <p class="fc-sub">14일 동안 매일 아침 8시, 리포트 1장. 결제 정보는 받지 않습니다.</p>
+
+          <div class="field" id="fStoreWrap">
+            <label for="fStore">스토어 주소 <span class="opt">필수</span></label>
+            <input id="fStore" name="store" type="text" inputmode="url" autocomplete="off" placeholder="smartstore.naver.com/…" aria-describedby="errStore">
+            <span class="err" id="errStore" hidden></span>
+          </div>
+
+          <div class="field" id="fContactWrap">
+            <label for="fContact">연락받을 곳 <span class="opt">필수</span></label>
+            <input id="fContact" name="contact" type="text" autocomplete="off" placeholder="인스타 ID · 이메일 · 전화 중 편한 것" aria-describedby="errContact">
+            <span class="err" id="errContact" hidden></span>
+          </div>
+
+          <div class="field">
+            <label for="fItem">대표 상품 <span class="opt">선택</span></label>
+            <input id="fItem" name="item" type="text" autocomplete="off" placeholder="상품명 또는 상품 주소">
+          </div>
+
+          <button class="btn btn--bronze btn--block" type="submit">무료 파일럿 신청하기</button>
+          <p class="form-note">보내주신 주소는 리포트 준비에만 사용합니다. 마케팅 메일을 따로 보내지 않습니다.</p>
+        </form>
+
+        <div class="done" id="pilotDone" aria-live="polite">
+          <svg class="done-check" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="24"/>
+            <path pathLength="1" d="M16 27.5 L23 34.5 L37 19"/>
+          </svg>
+          <h3>신청 내용이 준비되었습니다</h3>
+          <p>마지막 한 단계만 남았습니다. 아래 내용을 <b class="emph">인스타그램 DM</b>으로 보내 주시면 접수됩니다. DM이 어려우시면 블로그 비밀 댓글로 남겨 주셔도 됩니다.</p>
+          <pre class="done-msg" id="doneMsg"></pre>
+          <div class="done-actions">
+            <button class="btn btn--ghost" type="button" id="copyBtn">내용 복사</button>
+            <a class="btn btn--bronze" href="https://www.instagram.com/sellerbriefing.kr/" target="_blank" rel="noopener">인스타 DM 열기</a>
+          </div>
+          <p class="copy-note" id="copyNote"></p>
+          <a class="done-blog" href="https://blog.naver.com/today_note1/224517771962" target="_blank" rel="noopener">네이버 블로그에서 자세히 보기 →</a>
+            <div><button class="done-reset" type="button" id="resetBtn">다시 작성하기</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="ftr">
+  <div class="wrap ftr-in" data-reveal>
+    <div class="ftr-top">
+      <img class="ftr-seal" src="sb-seal.jpg" width="46" height="46" loading="lazy" alt="셀러브리핑 로고">
+      <div>
+        <div class="ftr-name">SELLER BRIEFING<span class="dot">.</span></div>
+        <p class="ftr-tag">매일 아침 8시, 경쟁사가 보입니다.</p>
+      </div>
+    </div>
+    <div class="ftr-links">
+      <a href="https://www.instagram.com/sellerbriefing.kr/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://blog.naver.com/today_note1/224517771962" target="_blank" rel="noopener">Naver Blog</a>
+      <a href="#case">샘플 리포트</a>
+      <a href="#plans">요금</a>
+    </div>
+    <p class="ftr-fine">매출·판매량을 약속하지 않습니다. 스토어 계정에 로그인하지 않으며, 공개된 화면만 확인합니다. 대량 자동 수집(크롤링)을 하지 않고, 확인하지 못한 값은 “미확인”으로 표기합니다. 수치는 확인 시점 기준이며 이후 달라질 수 있습니다.</p>
+    <div class="ftr-copy">© 2026 Seller Briefing · Seoul</div>
+  </div>
+</footer>
+
+<!-- ============================ MOBILE BAR ============================ -->
+<div class="mbar" id="mbar">
+  <div class="mbar-t"><b>첫 2주 무료</b>결제 정보 불필요 · 위약금 없음</div>
+  <a class="btn btn--bronze btn--sm" href="#pilot">파일럿 신청</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  function $(id) { return document.getElementById(id); }
+  function clamp1(v) { return v < -1 ? -1 : (v > 1 ? 1 : v); }
+
+  /* ---------------------------------------------- 1. header */
+  var hdr = $('hdr');
+  function headerState() {
+    if (!hdr) return;
+    if (window.pageYOffset > 10) { hdr.classList.add('is-stuck'); }
+    else { hdr.classList.remove('is-stuck'); }
+  }
+  window.addEventListener('scroll', headerState, { passive: true });
+  headerState();
+
+  /* ---------------------------------------------- 2. phone screen date */
+  var dateEl = $('scrDate');
+  if (dateEl) {
+    var names = ['일', '월', '화', '수', '목', '금', '토'];
+    var now = new Date();
+    dateEl.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' +
+      names[now.getDay()] + '요일 · 오전 8:00';
+  }
+
+  /* ---------------------------------------------- 3. hero 3D stage */
+  var stage = $('stage');
+  var hero = $('top');
+  if (stage && hero && !reduce) {
+    var tmx = 0, tmy = 0, cmx = 0, cmy = 0, sc = 0, ptx = 0, pty = 0;
+    var rafId = null, dragging = false, sx = 0, sy = 0, bx = 0, by = 0;
+
+    function push() {
+      tmx = clamp1(ptx);
+      tmy = clamp1(pty + sc);
+      if (!rafId) { rafId = window.requestAnimationFrame(tick); }
+    }
+    function tick() {
+      rafId = null;
+      cmx += (tmx - cmx) * 0.09;
+      cmy += (tmy - cmy) * 0.09;
+      stage.style.setProperty('--mx', cmx.toFixed(4));
+      stage.style.setProperty('--my', cmy.toFixed(4));
+      if (Math.abs(tmx - cmx) > 0.0006 || Math.abs(tmy - cmy) > 0.0006) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+    stage.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      sx = e.clientX; sy = e.clientY;
+      bx = ptx; by = pty;
+      stage.classList.add('is-drag');
+      if (stage.setPointerCapture) {
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (dragging) {
+        ptx = bx + (e.clientX - sx) / 200;
+        pty = by + (e.clientY - sy) / 200;
+      } else {
+        var r = hero.getBoundingClientRect();
+        ptx = ((e.clientX - r.left) / r.width - 0.5) * 1.7;
+        pty = ((e.clientY - r.top) / r.height - 0.5) * 1.7;
+      }
+      push();
+    }, { passive: true });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      stage.classList.remove('is-drag');
+    }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('pointerleave', function () {
+      if (dragging) return;
+      ptx = 0; pty = 0;
+      push();
+    });
+    window.addEventListener('scroll', function () {
+      var r = hero.getBoundingClientRect();
+      sc = clamp1(-r.top / (r.height * 0.85)) * 0.55;
+      push();
+    }, { passive: true });
+  }
+
+  /* ---------------------------------------------- 4. tilt cards */
+  if (!reduce) {
+    var tilts = document.querySelectorAll('[data-tilt]');
+    var makeTilt = function (el) {
+      var strength = parseFloat(el.getAttribute('data-tilt')) || 6;
+      var tx = 0, ty = 0, cx = 0, cy = 0, id = null;
+      function loop() {
+        id = null;
+        cx += (tx - cx) * 0.14;
+        cy += (ty - cy) * 0.14;
+        el.style.transform = 'rotateX(' + cy.toFixed(2) + 'deg) rotateY(' + cx.toFixed(2) + 'deg)';
+        if (Math.abs(tx - cx) > 0.02 || Math.abs(ty - cy) > 0.02) {
+          id = window.requestAnimationFrame(loop);
+        }
+      }
+      function kick() { if (!id) { id = window.requestAnimationFrame(loop); } }
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var nx = (e.clientX - r.left) / r.width - 0.5;
+        var ny = (e.clientY - r.top) / r.height - 0.5;
+        tx = nx * strength;
+        ty = -ny * strength;
+        el.style.setProperty('--gx', ((nx + 0.5) * 100).toFixed(1) + '%');
+        el.style.setProperty('--gy', ((ny + 0.5) * 100).toFixed(1) + '%');
+        kick();
+      });
+      el.addEventListener('pointerleave', function () {
+        tx = 0; ty = 0;
+        kick();
+      });
+    };
+    for (var ti = 0; ti < tilts.length; ti++) { makeTilt(tilts[ti]); }
+  }
+
+  /* ---------------------------------------------- 5. reveal on scroll */
+  var revs = document.querySelectorAll('[data-reveal]');
+  function showAll() {
+    for (var i = 0; i < revs.length; i++) { revs[i].classList.add('in'); }
+  }
+  if (!('IntersectionObserver' in window) || reduce) {
+    showAll();
+  } else {
+    var rio = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add('in');
+          rio.unobserve(entries[i].target);
+        }
+      }
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.06 });
+    for (var vi = 0; vi < revs.length; vi++) { rio.observe(revs[vi]); }
+  }
+
+  /* ---------------------------------------------- 6. chart draw hooks */
+  var screenEl = $('screen');
+  var caseEl = document.querySelector('.case');
+  if ('IntersectionObserver' in window) {
+    if (screenEl) {
+      var sio = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            screenEl.classList.add('is-live');
+            sio.disconnect();
+          }
+        }
+      }, { threshold: 0.2 });
+      sio.observe(screenEl);
+    }
+    if (caseEl) {
+      var cio = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            caseEl.classList.add('is-live');
+            cio.disconnect();
+          }
+        }
+      }, { threshold: 0.1 });
+      cio.observe(caseEl);
+    }
+  } else {
+    if (screenEl) { screenEl.classList.add('is-live'); }
+    if (caseEl) { caseEl.classList.add('is-live'); }
+  }
+
+  /* ---------------------------------------------- 7. tabs */
+  var tablist = $('tabs');
+  if (tablist) {
+    var tabs = tablist.querySelectorAll('[role="tab"]');
+    var activate = function (tab) {
+      for (var i = 0; i < tabs.length; i++) {
+        var on = tabs[i] === tab;
+        tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+        tabs[i].tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(tabs[i].getAttribute('data-panel'));
+        if (!panel) continue;
+        if (on) {
+          panel.classList.remove('is-active');
+          /* force the draw animations to restart */
+          var reflow = panel.offsetWidth;
+          panel.classList.add('is-active');
+        } else {
+          panel.classList.remove('is-active');
+        }
+      }
+    };
+    for (var t = 0; t < tabs.length; t++) {
+      tabs[t].addEventListener('click', function () { activate(this); });
+    }
+    tablist.addEventListener('keydown', function (e) {
+      var idx = -1;
+      for (var i = 0; i < tabs.length; i++) { if (tabs[i] === document.activeElement) { idx = i; } }
+      if (idx < 0) return;
+      var next = -1;
+      if (e.key === 'ArrowRight') { next = (idx + 1) % tabs.length; }
+      else if (e.key === 'ArrowLeft') { next = (idx - 1 + tabs.length) % tabs.length; }
+      else if (e.key === 'Home') { next = 0; }
+      else if (e.key === 'End') { next = tabs.length - 1; }
+      if (next >= 0) {
+        e.preventDefault();
+        tabs[next].focus();
+        activate(tabs[next]);
+      }
+    });
+  }
+
+  /* ---------------------------------------------- 8. mobile action bar */
+  var mbar = $('mbar');
+  var pilotSec = $('pilot');
+  function barState() {
+    if (!mbar || !hero || !pilotSec) return;
+    var past = window.pageYOffset > hero.offsetHeight * 0.8;
+    var top = pilotSec.getBoundingClientRect().top;
+    var atPilot = top < window.innerHeight * 0.92;
+    if (past && !atPilot) { mbar.classList.add('is-on'); }
+    else { mbar.classList.remove('is-on'); }
+  }
+  window.addEventListener('scroll', barState, { passive: true });
+  barState();
+
+  /* ---------------------------------------------- 9. pilot form */
+  var form = $('pilotForm');
+  var doneBox = $('pilotDone');
+  var formCard = form ? form.parentNode : null;
+
+  function setErr(input, wrap, errEl, msg) {
+    if (msg) {
+      input.setAttribute('aria-invalid', 'true');
+      if (wrap) { wrap.classList.add('has-err'); }
+      errEl.textContent = msg;
+      errEl.hidden = false;
+    } else {
+      input.removeAttribute('aria-invalid');
+      if (wrap) { wrap.classList.remove('has-err'); }
+      errEl.hidden = true;
+      errEl.textContent = '';
+    }
+  }
+
+  function copyText(text, cb) {
+    cb(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  if (form && doneBox) {
+    var fStore = $('fStore'), fContact = $('fContact'), fItem = $('fItem');
+    var wStore = $('fStoreWrap'), wContact = $('fContactWrap');
+    var eStore = $('errStore'), eContact = $('errContact');
+    var doneMsg = $('doneMsg');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var store = fStore.value.replace(/^\s+|\s+$/g, '');
+      var contact = fContact.value.replace(/^\s+|\s+$/g, '');
+      var item = fItem.value.replace(/^\s+|\s+$/g, '');
+      var ok = true;
+
+      if (store.length < 3) {
+        setErr(fStore, wStore, eStore, '스토어 주소를 입력해 주세요.');
+        ok = false;
+      } else {
+        setErr(fStore, wStore, eStore, '');
+      }
+      if (contact.length < 3) {
+        setErr(fContact, wContact, eContact, '연락받으실 인스타 ID · 이메일 · 전화 중 하나를 적어 주세요.');
+        ok = false;
+      } else {
+        setErr(fContact, wContact, eContact, '');
+      }
+      if (!ok) {
+        if (store.length < 3) { fStore.focus(); }
+        else { fContact.focus(); }
+        return;
+      }
+
+      var lines = [];
+      lines.push('[무료 파일럿 신청]');
+      lines.push('스토어: ' + store);
+      lines.push('연락처: ' + contact);
+      if (item) { lines.push('상품: ' + item); }
+      lines.push('');
+      lines.push('셀러브리핑 홈페이지에서 신청했습니다. 첫 2주 무료로 부탁드립니다.');
+
+      doneMsg.textContent = lines.join('\n');
+      form.style.display = 'none';
+      doneBox.classList.add('is-on');
+      var note = $('copyNote');
+      if (note) { note.textContent = ''; }
+      try { doneBox.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      catch (err) { doneBox.scrollIntoView(); }
+      if (formCard) { formCard.setAttribute('data-sent', 'true'); }
+    });
+
+    var copyBtn = $('copyBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        copyText(doneMsg.textContent || '', function (ok) {
+          var note = $('copyNote');
+          if (!note) return;
+          note.textContent = ok
+            ? '복사되었습니다 · 인스타 DM에 붙여넣어 주세요'
+            : '복사가 막혀 있으면 내용을 길게 눌러 직접 복사해 주세요';
+        });
+      });
+    }
+
+    var resetBtn = $('resetBtn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        doneBox.classList.remove('is-on');
+        form.style.display = '';
+        if (formCard) { formCard.removeAttribute('data-sent'); }
+        try { form.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        catch (err) {}
+        fStore.focus();
+      });
+    }
+  }
+
+  /* ---------------------------------------------- 10. brand film audio */
+  var filmAudio = $('brandAudio');
+  if (filmAudio && !reduce) {
+    var audioStarted = false;
+    var startFilmAudio = function () {
+      if (audioStarted) return;
+      filmAudio.play().then(function () {
+        audioStarted = true;
+      }).catch(function () {});
+    };
+    startFilmAudio();
+    ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(function (evt) {
+      document.addEventListener(evt, startFilmAudio, { once: true, passive: true });
+    });
+  }
+})();
+</script>
+</body>
+</html>
