@@ -1510,7 +1510,12 @@ button { font: inherit; color: inherit; }
 .done-alt .done-blog { margin-top: 0; }
 
 .mbar-btns { display: flex; gap: 7px; flex: 0 0 auto; }
-@media (max-width: 374px) { .mbar-t { display: none; } }
+.mbar-sub { display: block; }
+@media (max-width: 460px) { .mbar-sub { display: none; } }
+@media (max-width: 340px) {
+  .mbar-t { display: none; }
+  .mbar { justify-content: flex-end; }
+}
 </style>
 </head>
 <body>
@@ -2084,7 +2089,7 @@ button { font: inherit; color: inherit; }
 
 <!-- ============================ MOBILE BAR ============================ -->
 <div class="mbar" id="mbar">
-  <div class="mbar-t"><b>첫 2주 무료</b>결제 정보 불필요 · 위약금 없음</div>
+  <div class="mbar-t"><b>첫 2주 무료</b><span class="mbar-sub">결제 정보 불필요 · 위약금 없음</span></div>
   <div class="mbar-btns">
     <a class="btn btn--ghost btn--sm" href="https://open.kakao.com/o/sbh7MF1i" target="_blank" rel="noopener noreferrer">카톡 문의</a>
     <a class="btn btn--bronze btn--sm" href="#pilot">파일럿 신청</a>
